@@ -27,7 +27,7 @@ At 33 doublings there are 8,589,934,592 points, roughly one per person alive. Th
 
 ## Render it
 
-You need a C++17 compiler, ffmpeg and Python 3.
+You need a C++17 compiler, ffmpeg and Python 3. On Debian or Ubuntu, also install `python3-venv`.
 
 ```bash
 ./render.sh 270 0.1 10   # quick draft

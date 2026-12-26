@@ -8,13 +8,20 @@ cd "$(dirname "$0")"
 H=${1:-1080}; Q=${2:-1.0}; FPS=${3:-30}; SECONDS_LONG=62; W=$((H*16/9))
 command -v ffmpeg >/dev/null || { echo "ffmpeg is required"; exit 1; }
 mkdir -p build; B=build/${H}p-q$Q-${FPS}fps; mkdir -p "$B"
-[ -x build/venv/bin/python ] || { if command -v uv >/dev/null; then uv venv -q build/venv; else python3 -m venv build/venv; fi; }
-if ! build/venv/bin/python -c 'import numpy,scipy,PIL' 2>/dev/null; then
-  if command -v uv >/dev/null; then uv pip install -q -p build/venv numpy scipy pillow; else build/venv/bin/python -m pip install -q numpy scipy pillow; fi
+# Python with numpy, scipy and pillow: yours if it has them, otherwise a private one in build/venv.
+need='import numpy,scipy,PIL'; PY=${PYTHON:-python3}
+if ! "$PY" -c "$need" 2>/dev/null; then
+  PY=build/venv/bin/python
+  if ! "$PY" -c "$need" 2>/dev/null; then
+    rm -rf build/venv
+    if command -v uv >/dev/null; then uv venv -q build/venv && uv pip install -q -p build/venv numpy scipy pillow
+    else python3 -m venv build/venv >/dev/null && "$PY" -m pip install -q numpy scipy pillow
+    fi || { rm -rf build/venv; echo "could not set up Python. On Debian/Ubuntu: sudo apt install python3-venv"; exit 1; }
+  fi
 fi
 echo "compiling"; ${CXX:-c++} -O3 -march=native -ffast-math -std=c++17 -pthread src/film.cpp -o build/film
-build/venv/bin/python src/text.py build/text.bin
-[ -f build/score.wav ] || { echo "synthesising the score"; build/venv/bin/python src/score.py build/score.wav; }
+"$PY" src/text.py build/text.bin
+[ -f build/score.wav ] || { echo "synthesising the score"; "$PY" src/score.py build/score.wav; }
 : > "$B/list.txt"
 for ((s=0;s<SECONDS_LONG;s++)); do
   n=$(printf %02d $s); echo "file '$n.mp4'" >> "$B/list.txt"; [ -f "$B/$n.mp4" ] && continue
