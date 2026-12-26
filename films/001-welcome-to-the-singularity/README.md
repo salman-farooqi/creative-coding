@@ -34,7 +34,7 @@ You need a C++17 compiler, ffmpeg and Python 3. On Debian or Ubuntu, also instal
 ./render.sh              # 1080p at 30 fps, hours on a laptop
 ```
 
-The original took 11 four-core machines. Captions use Apple's New York font on a Mac and fall back to Noto Serif or DejaVu Serif on Linux. Set `FONT=/path/to/font.ttf` to choose your own.
+The original took 2 prompts, 58 minutes, 691 lines of C++ and Python, and 11 four-core machines to render 1,860 frames. Captions use Apple's New York font on a Mac and fall back to Noto Serif or DejaVu Serif on Linux. Set `FONT=/path/to/font.ttf` to choose your own.
 
 ## Credits
 

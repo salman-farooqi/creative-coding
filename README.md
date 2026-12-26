@@ -1,6 +1,6 @@
-# Code films
+# Creative coding
 
-Short films made of code. No video generators, no stock footage, no 3D software, no audio samples. Each folder holds the full source and a script that renders the film.
+Films and visuals made of code. No video generators, no stock footage, no 3D software, no audio samples. Each folder holds the full source and a script that renders the film.
 
 | # | Film | Length | Made with |
 |---|---|---|---|
